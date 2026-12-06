@@ -22,6 +22,7 @@ window.APPLETREE = {
     {
       id: 'appletree-advanced',
       name: 'AppleTree Advanced',
+      provider: 'mammouth',
       base: 'kimi-k3', // principal, puis secours
       logo: 'Appletree.png',
       description: '',
