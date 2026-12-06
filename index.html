@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11170f">
+  <meta name="description" content="AppleTree Web — un espace de conversation IA calme, chaleureux et privé.">
+  <meta name="referrer" content="no-referrer">
+  <title>AppleTree — AI studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AppleTree accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span class="brand-name">Apple<span>Tree</span><small>ASTERIA · WEB STUDIO</small></span>
+    </a>
+    <div class="topbar-status"><span class="status-light"></span> Vos clés restent sur cet appareil</div>
+    <div class="top-actions">
+      <button id="b-keys" class="quiet-button" hidden>Clés API</button>
+      <button id="b-forget" class="quiet-button danger" hidden>Effacer les clés</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="s-keys" class="screen setup-screen" aria-labelledby="setup-title">
+      <div class="setup-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Votre atelier de conversation</p>
+        <h1 id="setup-title">Un nouvel espace<br><em>pour vos idées.</em></h1>
+        <p class="intro-copy">Connectez votre fournisseur pour choisir un modèle et commencer à discuter. Vos clés restent enregistrées uniquement dans ce navigateur.</p>
+      </div>
+      <div class="provider-grid">
+        <article class="provider-card">
+          <div class="provider-head">
+            <span class="logo-slot" data-logo="mammouth-ai" data-initials="MA" data-label="Mammouth AI"><span class="logo-fallback">MA</span></span>
+            <div><p class="provider-kicker">Fournisseur</p><h2>Mammouth AI</h2></div>
+            <span class="provider-index">01</span>
+          </div>
+          <p class="provider-copy">Accédez aux modèles disponibles avec votre compte Mammouth.</p>
+          <label class="field-label" for="k-mammouth">Clé API</label>
+          <div class="key-row"><input id="k-mammouth" type="password" placeholder="Collez votre clé API" autocomplete="off"><button data-verify="mammouth" class="icon-button" aria-label="Vérifier la clé Mammouth AI">Vérifier <span aria-hidden="true">→</span></button></div>
+          <div class="status" id="st-mammouth" aria-live="polite"></div>
+        </article>
+        <article class="provider-card">
+          <div class="provider-head">
+            <span class="logo-slot" data-logo="google-gemini" data-initials="G" data-label="Google Gemini"><span class="logo-fallback">G</span></span>
+            <div><p class="provider-kicker">Fournisseur</p><h2>Google Gemini</h2></div>
+            <span class="provider-index">02</span>
+          </div>
+          <p class="provider-copy">Utilisez les modèles Gemini avec une clé Google AI Studio.</p>
+          <label class="field-label" for="k-gemini">Clé API</label>
+          <div class="key-row"><input id="k-gemini" type="password" placeholder="Collez votre clé API" autocomplete="off"><button data-verify="gemini" class="icon-button" aria-label="Vérifier la clé Google Gemini">Vérifier <span aria-hidden="true">→</span></button></div>
+          <div class="status" id="st-gemini" aria-live="polite"></div>
+        </article>
+      </div>
+      <div class="setup-footer"><span>Connexion directe au fournisseur</span><span>Chiffrement de transport HTTPS</span><button id="b-continue" class="primary-button" disabled>Continuer <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section id="s-models" class="screen models-screen" aria-labelledby="models-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Le catalogue</p><h1 id="models-title">Choisissez votre <em>modèle.</em></h1><p class="intro-copy">Sélectionnez un modèle pour démarrer une nouvelle conversation ou reprendre la discussion active.</p></div>
+        <button id="b-back" class="quiet-button" hidden>Retour à la discussion</button>
+      </div>
+      <div id="tabs" class="tabs" aria-label="Fournisseurs"></div>
+      <div class="catalog-toolbar">
+        <label class="searchbox"><span class="search-symbol" aria-hidden="true"></span><input id="search" type="search" placeholder="Rechercher un modèle" aria-label="Rechercher un modèle"></label>
+        <span class="catalog-hint">Modèles disponibles <span class="hint-dot"></span> en temps réel</span>
+      </div>
+      <div id="grid" class="model-grid"></div>
+    </section>
+
+    <section id="s-chat" class="screen chat-screen" aria-label="Conversation">
+      <div class="chat-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> AppleTree · votre espace</p><h1>Les idées prennent <em>forme.</em></h1></div><div class="chat-heading-actions"><button id="b-change" class="quiet-button">Changer de modèle</button><button id="b-new" class="quiet-button">Nouvelle discussion <span aria-hidden="true">+</span></button></div></div>
+      <div class="chat-layout">
+        <aside class="history-panel" aria-label="Discussions précédentes"><div class="history-title"><span>VOTRE ESPACE</span><button id="b-new-side" class="add-conversation" aria-label="Nouvelle discussion">+</button></div><div id="conv-list" class="conversation-list"></div><p class="history-note">Vos conversations sont enregistrées dans ce navigateur.</p></aside>
+        <div class="chat-main">
+          <div id="chatbar" class="model-bar"><span class="model-avatar" id="c-ico"></span><div class="model-ident"><b id="c-model"></b><span class="mut" id="c-prov"></span></div><span class="connected-pill"><i></i> Connecté</span><button id="b-clear" class="clear-button">Vider</button></div>
+          <div class="conversation-card"><div id="log" class="message-log" aria-live="polite"></div><div class="composer-wrap"><div id="composer" class="composer"><textarea id="inp" rows="1" placeholder="Écrivez votre message… (Entrée pour envoyer, Maj+Entrée pour un saut de ligne)" aria-label="Votre message"></textarea><button id="b-send" class="send-button" aria-label="Envoyer le message"><span>Envoyer</span><b aria-hidden="true">↑</b></button></div><p class="composer-note">AppleTree peut parfois se tromper. Vérifiez les informations importantes.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span class="footer-brand">AppleTree</span><span>Un projet Asteria</span><span>Fait pour penser à voix haute.</span></footer>
+  <script src="apple.js"></script>
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"8607d2a720d14b038279025b2b5a82e5","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
