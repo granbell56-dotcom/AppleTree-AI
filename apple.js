@@ -20,6 +20,14 @@ window.APPLETREE = {
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
     {
+      id: 'appletree-advanced',
+      name: 'AppleTree Advanced',
+      base: [ 'kimi-k3','gemini-3.8-flash' ], // principal, puis secours
+      logo: 'Appletree.png',
+      description: '',
+      // pas de "prompt" : utilise le prompt AppleTree par défaut
+    },
+    {
       id: 'appletree-finance',
       name: 'AppleTree Finance',
       provider: 'mammouth',
