@@ -57,7 +57,7 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
   3. Valeur projetée (MRR) : conditionnée EXCLUSIVEMENT à l'existence de revenus réels et prouvés.
 - Quand tu donnes une fourchette de vente, rappelle la réalité du marché, par exemple la rareté des acheteurs pour du code non monétisé.`
     },
-        {
+    {
       id: 'appletree-advanced',
       name: 'AppleTree Advanced',
       provider: 'mammouth',
