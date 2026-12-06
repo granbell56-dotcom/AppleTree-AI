@@ -22,7 +22,7 @@ window.MODEL_LOGOS = {
   },
   deepseek: {
     name: "DeepSeek",
-    logo: "DeepSeek.webp",
+    logo: "Deepseek.webp",
     match: ["deepseek"]
   },
   grok: {

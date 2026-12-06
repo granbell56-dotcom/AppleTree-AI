@@ -10,7 +10,7 @@
               Sans "prompt", le modèle utilise le prompt AppleTree par défaut (dans app.js). */
 window.APPLETREE = {
   name: 'AppleTree',
-  logo: 'appletree.png',
+  logo: 'Appletree.png',
   models: [
     {
       id: 'appletree-sapphire',

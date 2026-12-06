@@ -19,8 +19,10 @@ L'ordre des scripts dans `index.html` compte : `apple.js`, puis `models.js`, pui
 
 ## Installation
 
+> **Attention aux majuscules** : GitHub Pages distingue `Appletree.png` de `appletree.png`. Le nom écrit dans `apple.js` / `models.js` doit être identique, lettre pour lettre, à celui du fichier.
+
 1. Mettre tous les fichiers dans le même dossier de l'hébergement (Cloudflare Pages, GitHub Pages, etc.).
-2. Vérifier que les logos cités dans `apple.js` et `models.js` sont dans ce dossier (par exemple `appletree.png`, `mammouth.png`, `gemini.webp`). Un logo manquant est remplacé par des initiales.
+2. Vérifier que les logos cités dans `apple.js` et `models.js` sont dans ce dossier (par exemple `Appletree.png`, `mammouth.png`, `gemini.webp`). Un logo manquant est remplacé par des initiales.
 3. Après chaque mise à jour, si le site utilise Cloudflare : purger le cache (Caching → Purge Everything), puis recharger avec Ctrl+Maj+R.
 
 ## Fournisseurs et clés API
@@ -39,19 +41,19 @@ Ils sont déclarés dans `apple.js`. Ils apparaissent dans leur propre onglet «
 ```js
 window.APPLETREE = {
   name: 'AppleTree',
-  logo: 'appletree.png',
+  logo: 'Appletree.png',
   models: [
     {
-      id: 'appletree-sapphire-7',
-      name: 'AppleTree Sapphire 7',
+      id: 'appletree-sapphire',
+      name: 'AppleTree Sapphire',
       base: 'gemini-2.5-flash'
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
     {
-      id: 'appletree-finance-1',
-      name: 'AppleTree Finance 1',
+      id: 'appletree-finance',
+      name: 'AppleTree Finance',
       provider: 'mammouth',
-      base: ['claude-3-5-sonnet', 'gpt-4o'],   // principal, puis secours
+      base: ['claude-4-5-sonnet', 'gpt-4o'],   // principal, puis secours
       prompt: `Prompt propre à ce modèle…`
     }
   ]
