@@ -151,7 +151,7 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
   const visibleModelName = (id) => appletreeModel(id)?.name || CUSTOM_MODELS.get(String(id || ""))?.name || String(id || "");
   const family = (id) => {
     const apple = appletreeModel(id);
-    if (apple) return { tag: FAMILY_FALLBACKS.appletree.tag, color: FAMILY_FALLBACKS.appletree.color, name: "AppleTree", logo: APPLETREE_CONFIG.logo || "" };
+    if (apple) return { tag: FAMILY_FALLBACKS.appletree.tag, color: FAMILY_FALLBACKS.appletree.color, name: "AppleTree", logo: apple.logo || APPLETREE_CONFIG.logo || "" };
     const custom = CUSTOM_MODELS.get(String(id || ""));
     if (custom) {
       const fallback = FAMILY_FALLBACKS.unknown;
@@ -435,7 +435,7 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
     for (const model of APPLETREE_MODELS.values()) {
       for (const base of model.bases) visible = visible.replace(new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), model.name || APPLETREE_CONFIG.name || "AppleTree");
     }
-    return visible.replace(/\bGoogle Gemini\b|\bGemini\b|\bClaude(?:\s*3\.5\s*Sonnet)?\b|\bAnthropic\b|\bGPT-?4o\b|\bChatGPT\b|\bOpenAI\b/gi, APPLETREE_CONFIG.name || "AppleTree");
+    return visible.replace(/\bGoogle Gemini\b|\bGemini\b|\bClaude(?:\s*3\.5\s*Sonnet)?\b|\bAnthropic\b|\bGPT-?4o\b|\bChatGPT\b|\bOpenAI\b|\bKimi(?:\s*K\d+(?:\.\d+)?)?\b|\bMoonshot(?:\s+AI)?\b/gi, APPLETREE_CONFIG.name || "AppleTree");
   }
   function escapeHtml(text) { return String(text).replace(/[&<>]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[char]); }
   function markdown(text) {
