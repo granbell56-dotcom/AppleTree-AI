@@ -20,14 +20,6 @@ window.APPLETREE = {
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
     {
-      id: 'appletree-advanced',
-      name: 'AppleTree Advanced',
-      provider: 'mammouth',
-      base: 'kimi-k3', // principal, puis secours
-      description: '',
-      // pas de "prompt" : utilise le prompt AppleTree par défaut
-    },
-    {
       id: 'appletree-finance',
       name: 'AppleTree Finance',
       provider: 'mammouth',
@@ -64,6 +56,14 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
   2. Valeur actuelle (asset cash) : prix d'un rachat de code source brut sans traction, c'est-à-dire sans utilisateurs payants.
   3. Valeur projetée (MRR) : conditionnée EXCLUSIVEMENT à l'existence de revenus réels et prouvés.
 - Quand tu donnes une fourchette de vente, rappelle la réalité du marché, par exemple la rareté des acheteurs pour du code non monétisé.`
-    }
+    },
+        {
+      id: 'appletree-advanced',
+      name: 'AppleTree Advanced',
+      provider: 'mammouth',
+      base: 'kimi-k3', // principal, puis secours
+      description: '',
+      // pas de "prompt" : utilise le prompt AppleTree par défaut
+    },
   ]
 };
