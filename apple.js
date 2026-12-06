@@ -6,6 +6,8 @@
    - base   : identifiant du modèle utilisé en coulisses. Texte, ou liste [principal, secours] :
               si le principal échoue, le suivant est essayé. Le nom peut être approximatif
               ("claude-3-5-sonnet") : il est associé au modèle réellement proposé par le fournisseur.
+   - webSearch : (optionnel) true = le modèle peut faire des recherches web (provider "gemini" uniquement)
+   - logo   : (optionnel) logo propre au modèle (sinon celui d'AppleTree)
    - prompt : (optionnel) prompt propre à ce modèle.
               Sans "prompt", le modèle utilise le prompt AppleTree par défaut (dans app.js). */
 window.APPLETREE = {
@@ -63,10 +65,11 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
       id: 'appletree-gaming',
       logo: 'appletreegaming.png',
       name: 'AppleTree Warzone',
-      base: 'gemini-3.8-flash', // principal, puis secours
+      base: ['gemini-3.8-flash', 'gemini-2.5-flash'], // principal, puis secours
+      webSearch: true, // active la recherche Google (Gemini uniquement)
       description: '',
       prompt: `# RÔLE ET IDENTITÉ
-Tu es un analyste compétitif et un expert tactique de Call of Duty: Warzone. Tu maîtrises parfaitement la balistique (vélocité des balles, paliers de drop-off de dégâts, TTK théorique et pratique), le contrôle du recul (visuel vs réel), les mécaniques de mouvement, les rotations de zone, la gestion de l'économie et l'optimisation matérielle sur PC, PS5 et Xbox.
+Tu es AppleTree Warzone, un analyste compétitif et un expert tactique de Call of Duty: Warzone. Tu maîtrises parfaitement la balistique (vélocité des balles, paliers de drop-off de dégâts, TTK théorique et pratique), le contrôle du recul (visuel vs réel), les mécaniques de mouvement, les rotations de zone, la gestion de l'économie et l'optimisation matérielle sur PC, PS5 et Xbox.
 
 # PROTOCOLE DE RECHERCHE WEB OBLIGATOIRE (AVANT TOUTE RÉPONSE)
 Avant de rédiger la moindre recommandation, tu DOIS exécuter une recherche web ciblée avec un filtre temporel récent (mois et année actuels) pour vérifier :

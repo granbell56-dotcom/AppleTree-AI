@@ -105,15 +105,19 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
         return (json.models || []).filter((model) => (model.supportedGenerationMethods || []).includes("generateContent"))
           .map((model) => model.name.replace("models/", "")).filter((name) => /^gem/i.test(name) && !/tts|image|embedding|live|audio/i.test(name)).sort();
       },
-      async chat(key, model, system, messages) {
+      async chat(key, model, system, messages, options = {}) {
         const payload = {
           contents: messages.map((message) => ({ role: message.role === "assistant" ? "model" : "user", parts: [{ text: message.content }] }))
         };
         if (system) payload.systemInstruction = { parts: [{ text: system }] };
-        const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+        if (options.webSearch) payload.tools = [{ google_search: {} }];
+        const post = () => fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
           method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: JSON.stringify(payload)
         });
+        let response = await post();
+        // Si la recherche web n'est pas acceptée par ce modèle, on réessaie sans elle.
+        if (!response.ok && payload.tools && response.status === 400) { delete payload.tools; response = await post(); }
         if (!response.ok) await fail(response);
         const json = await response.json();
         return (json.candidates?.[0]?.content?.parts || []).map((part) => part.text || "").join("") || "(réponse vide ou bloquée par le filtre)";
@@ -507,11 +511,12 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
     const pending = addMessage("bot", appletreeModel(responseModel) ? "AppleTree rédige une réponse…" : "Le modèle prépare une réponse…", true, responseModel);
     try {
       const apple = appletreeModel(conversation.model);
-      const prompt = apple ? (apple.prompt ? String(apple.prompt) : await getPrompt()) : null;
+      let prompt = apple ? (apple.prompt ? String(apple.prompt) : await getPrompt()) : null;
+      if (apple && apple.webSearch) prompt += "\n\nDate du jour : " + new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + ".";
       const candidates = apple ? resolveBases(apple) : [conversation.model];
       let rawReply = null; let lastError = null; let allDead = true;
       for (const apiModel of candidates) {
-        try { rawReply = await PROVIDERS[conversation.p].chat(keys[conversation.p], apiModel, prompt, messages.slice(-60)); break; }
+        try { rawReply = await PROVIDERS[conversation.p].chat(keys[conversation.p], apiModel, prompt, messages.slice(-60), { webSearch: Boolean(apple && apple.webSearch) }); break; }
         catch (attempt) { lastError = attempt; if (!attempt.dead) allDead = false; if (attempt.auth) break; }
       }
       if (rawReply === null) { if (!allDead) lastError.dead = false; throw lastError; }
