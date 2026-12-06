@@ -65,7 +65,8 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
       id: 'appletree-gaming',
       logo: 'appletreegaming.png',
       name: 'AppleTree Warzone',
-      base: ['gemini-3.8-flash', 'gemini-2.5-flash'], // principal, puis secours
+      provider: 'mammouth',
+      base: ['gemini-3.8-flash', 'gemini-3.5-flash'], // principal, puis secours
       webSearch: true, // active la recherche Google (Gemini uniquement)
       description: '',
       prompt: `# RÔLE ET IDENTITÉ
