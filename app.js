@@ -5,6 +5,9 @@
   const $ = (id) => document.getElementById(id);
   const STORE = "appletree_keys";
   const DEAD_STORE = "appletree_dead_models";
+  const CACHE_VERSION_STORE = "appletree_cache_version";
+  const APP_CACHE_VERSION = "2026-12-06.1";
+  const DEAD_MODELS_TTL_MS = 10 * 60 * 1000;
   const CONV_STORE = "appletree_convs";
   const LAST_STORE = "appletree_last_model";
   const ACTIVE_STORE = "appletree_active";
@@ -27,8 +30,40 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
     try { localStorage.setItem(key, JSON.stringify(value)); }
     catch (error) { console.warn("Stockage local indisponible :", error); }
   }
+  function saveDeadModels(dead) {
+    store(DEAD_STORE, {
+      version: APP_CACHE_VERSION,
+      entries: [...dead].map(([id, failedAt]) => ({ id, failedAt }))
+    });
+  }
+  function loadDeadModels(now = Date.now()) {
+    try {
+      if (localStorage.getItem(CACHE_VERSION_STORE) !== APP_CACHE_VERSION) {
+        localStorage.removeItem(DEAD_STORE);
+        localStorage.setItem(CACHE_VERSION_STORE, APP_CACHE_VERSION);
+      }
+      const raw = localStorage.getItem(DEAD_STORE);
+      const saved = raw === null ? null : JSON.parse(raw);
+      if (Array.isArray(saved)) {
+        localStorage.removeItem(DEAD_STORE);
+        return new Map();
+      }
+      if (!saved || saved.version !== APP_CACHE_VERSION || !Array.isArray(saved.entries)) {
+        if (raw !== null) localStorage.removeItem(DEAD_STORE);
+        return new Map();
+      }
+      const entries = saved.entries.filter((entry) => entry && typeof entry.id === "string"
+        && Number.isFinite(entry.failedAt) && entry.failedAt <= now && now - entry.failedAt < DEAD_MODELS_TTL_MS);
+      const dead = new Map(entries.map((entry) => [entry.id, entry.failedAt]));
+      if (entries.length !== saved.entries.length) saveDeadModels(dead);
+      return dead;
+    } catch (_) { return new Map(); }
+  }
+  function markModelLive(dead, id) {
+    if (dead.delete(id)) saveDeadModels(dead);
+  }
   const keys = load(STORE, {});
-  const dead = new Set(load(DEAD_STORE, []));
+  const dead = loadDeadModels();
   let convs = load(CONV_STORE, []);
   if (!Array.isArray(convs)) convs = [];
   let activeId = load(ACTIVE_STORE, null);
@@ -480,6 +515,7 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
         catch (attempt) { lastError = attempt; if (!attempt.dead) allDead = false; if (attempt.auth) break; }
       }
       if (rawReply === null) { if (!allDead) lastError.dead = false; throw lastError; }
+      markModelLive(dead, conversation.model);
       const reply = apple ? sanitizeVisible(rawReply) : rawReply;
       messages.push({ role: "assistant", content: reply, model: responseModel });
       pending.innerHTML = markdown(reply);
@@ -489,7 +525,7 @@ COMPORTEMENTS : si on te demande quelque chose d'illégal, de dangereux ou d'ina
       messages.pop(); pending.className = "msg err";
       const rawError = error instanceof TypeError ? "Connexion à l'API impossible (réseau ou CORS)." : error.message;
       pending.textContent = appletreeModel(conversation.model) ? sanitizeVisible(rawError) : rawError;
-      if (error.dead) { dead.add(conversation.model); store(DEAD_STORE, [...dead]); }
+      if (error.dead) { dead.set(conversation.model, Date.now()); saveDeadModels(dead); }
     }
     busy = false; $("b-send").disabled = false; $("log").scrollTop = $("log").scrollHeight; input.focus();
   }

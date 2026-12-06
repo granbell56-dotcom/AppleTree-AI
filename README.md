@@ -23,7 +23,11 @@ L'ordre des scripts dans `index.html` compte : `apple.js`, puis `models.js`, pui
 
 1. Mettre tous les fichiers dans le même dossier de l'hébergement (Cloudflare Pages, GitHub Pages, etc.).
 2. Vérifier que les logos cités dans `apple.js` et `models.js` sont dans ce dossier (par exemple `Appletree.png`, `mammouth.png`, `gemini.webp`). Un logo manquant est remplacé par des initiales.
-3. Après chaque mise à jour, si le site utilise Cloudflare : purger le cache (Caching → Purge Everything), puis recharger avec Ctrl+Maj+R.
+3. Les fichiers CSS/JS de la page portent une version dans leur URL (`?v=...`) afin que le navigateur récupère la nouvelle ressource après une mise à jour. Les métadonnées HTML demandent aussi une revalidation du document. Un cache/CDN d'hébergement peut néanmoins nécessiter une purge si ses propres règles sont plus fortes.
+
+## Cache et mises à jour
+
+Les modèles temporairement signalés comme indisponibles sont mémorisés pendant 10 minutes, puis réessayés automatiquement. À l'initialisation, une ancienne liste au format historique est effacée. La version de cache `APP_CACHE_VERSION` se trouve en haut de `app.js` ; pour invalider ce cache lors d'une évolution, incrémenter cette constante **et** les paramètres `?v=...` de `style.css`, `apple.js`, `models.js` et `app.js` dans `index.html` (garder la même valeur). Seul le cache des modèles indisponibles est réinitialisé : clés API, conversations et réglages ne sont pas supprimés. Aucun service worker n'est utilisé par cette version.
 
 ## Fournisseurs et clés API
 
@@ -118,9 +122,9 @@ Pour garder le prompt et le modèle réellement secrets, ou pour que les visiteu
 |---|---|
 | L'onglet AppleTree n'apparaît pas | `apple.js` absent de l'hébergement, erreur de syntaxe dedans, ou ancien fichier en cache. Ouvrir `votre-site/apple.js` et la console (F12). |
 | Clic sur un modèle AppleTree : retour à l'écran des clés | La clé du fournisseur du modèle n'est pas enregistrée. Ajouter la clé demandée, puis Vérifier et Continuer. |
-| Erreur « Ce modèle n'est plus disponible » | Le modèle n'existe plus chez le fournisseur. Il est masqué ensuite ; changer la `base` dans `apple.js`. |
+| Erreur « Ce modèle n'est plus disponible » | Le modèle est masqué pendant 10 minutes puis réessayé automatiquement. S'il reste indisponible, vérifier la `base` dans `apple.js`. |
 | Modèles avec un « ? » | Famille inconnue : ajouter un mot-clé dans `models.js`. |
-| Les changements ne s'affichent pas | Cache : purger Cloudflare et recharger avec Ctrl+Maj+R. |
+| Les changements ne s'affichent pas | Vérifier que la version `?v=...` des ressources a été incrémentée et, si nécessaire, purger le cache Cloudflare puis recharger avec Ctrl+Maj+R. |
 
 ## Réinitialiser
 
