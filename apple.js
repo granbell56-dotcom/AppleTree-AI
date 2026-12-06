@@ -24,7 +24,6 @@ window.APPLETREE = {
       name: 'AppleTree Advanced',
       provider: 'mammouth',
       base: 'kimi-k3', // principal, puis secours
-      logo: 'Appletree.png',
       description: '',
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
