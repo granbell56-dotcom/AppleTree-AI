@@ -19,6 +19,7 @@ window.APPLETREE = {
       name: 'AppleTree Sapphire',
       provider: 'mammouth',
       base: ['claude-haiku-5-5', 'gpt-6-luna'], // principal, puis secours
+      webSearch: true,
       description: ''
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
@@ -64,7 +65,7 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
     },
     {
       id: 'appletree-graphyc',
-      logo: 'appletreedessin.jpg',
+      logo: 'appletreedessin.png',
       name: 'Appletree Graphyc',
       provider: 'mammouth',
       base: ['gemini-3.8-flash', 'gemini-3.5-flash'], // principal, puis secours
