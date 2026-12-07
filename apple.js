@@ -18,7 +18,7 @@ window.APPLETREE = {
       id: 'appletree-sapphire',
       name: 'AppleTree Sapphire',
       provider: 'mammouth',
-      base: ['gemini-2.5-flash', 'gemini-3.8-flash'], // principal, puis secours
+      base: ['claude-haiku-5-5', 'gpt-6-luna'], // principal, puis secours
       description: ''
       // pas de "prompt" : utilise le prompt AppleTree par défaut
     },
