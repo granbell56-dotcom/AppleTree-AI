@@ -64,7 +64,7 @@ RÈGLE D'AUDIT ET DE VALORISATION (réalisme brut)
     },
     {
       id: 'appletree-graphyc',
-      logo: 'appletreedessin.png',
+      logo: 'appletreedessin.jpg',
       name: 'Appletree Graphyc',
       provider: 'mammouth',
       base: ['gemini-3.8-flash', 'gemini-3.5-flash'], // principal, puis secours
