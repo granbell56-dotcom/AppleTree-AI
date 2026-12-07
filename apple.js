@@ -18,7 +18,7 @@ window.APPLETREE = {
       id: 'appletree-sapphire',
       name: 'AppleTree Sapphire',
       provider: 'mammouth',
-      base: ['claude-haiku-5-5', 'gpt-6-luna'], // principal, puis secours
+      base: ['kimi-k3', 'gpt-6-luna'], // principal, puis secours
       webSearch: true,
       description: ''
       // pas de "prompt" : utilise le prompt AppleTree par défaut
